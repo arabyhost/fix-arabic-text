@@ -1,0 +1,21 @@
+{
+  "name": "fix-arabic-text",
+  "version": "1.0.0",
+  "description": "Turns Arabic text that shows as symbols (Ø§Ù„, ط§ظ„, ÇáÓáÇã) or backwards into letters again, tells you what happened to it, and writes the SQL that repairs a database column. No dependencies.",
+  "keywords": ["arabic", "mojibake", "encoding", "windows-1256", "utf-8", "csv", "srt", "mysql", "mariadb", "text"],
+  "homepage": "https://arabyhost.com/en/tools/fix-arabic-text/",
+  "repository": { "type": "git", "url": "git+https://github.com/arabyhost/fix-arabic-text.git" },
+  "bugs": "https://github.com/arabyhost/fix-arabic-text/issues",
+  "license": "MIT",
+  "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com/en/)",
+  "type": "module",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "bin": { "fix-arabic-text": "cli.js" },
+  "files": ["index.js", "index.d.ts", "cli.js"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "node test/text.js && node test/cli.js"
+  },
+  "devDependencies": { "typescript": "^5.9.0" }
+}
