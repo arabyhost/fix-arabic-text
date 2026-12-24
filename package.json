@@ -1,6 +1,6 @@
 {
   "name": "fix-arabic-text",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Turns Arabic text that shows as symbols (Ø§Ù„, ط§ظ„, ÇáÓáÇã) or backwards into letters again, tells you what happened to it, and writes the SQL that repairs a database column. No dependencies.",
   "keywords": ["arabic", "mojibake", "encoding", "windows-1256", "utf-8", "csv", "srt", "mysql", "mariadb", "text"],
   "homepage": "https://arabyhost.com/en/tools/fix-arabic-text/",

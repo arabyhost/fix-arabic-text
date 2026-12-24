@@ -37,6 +37,23 @@ fix("Ø§Ù„Ø³Ù„Ø§Ù… Ø¹Ù„ÙŠÙƒÙ…");
 
 `fixFile(text)` does the same for large files, and `decodeFile(bytes)` reads a file as UTF-8, UTF-16 or Windows-1256, whichever it is.
 
+### Swift
+
+For iOS, macOS and Swift on Linux. In Xcode choose File, Add Package Dependencies and paste `https://github.com/arabyhost/fix-arabic-text`, or in `Package.swift`:
+
+```swift
+.package(url: "https://github.com/arabyhost/fix-arabic-text.git", from: "1.1.0")
+```
+
+```swift
+import FixArabicText
+
+FixArabicText.fix("Ø§Ù„Ø³Ù„Ø§Ù…").text                       // السلام
+let csv = FixArabicText.decode(try Data(contentsOf: url))   // UTF-8, UTF-16 or Windows-1256
+```
+
+`fix` gives the same `text`, `steps`, `guessed` and `lost` as the JavaScript version. The tests compare the two on 490 texts.
+
 ### Command line
 
 ```sh
@@ -75,7 +92,7 @@ The lines that didn't come back held one symbol such as ✘, or a single Arabic 
 
 ISO-8859-6 is recognised as well, but one short word is not always enough to tell it from Windows-1256.
 
-Every push runs the text tests on Node.js 18, 22 and 24, and the SQL on MariaDB 10.6 to the latest and MySQL 8.0 to the latest.
+Every push runs the text tests on Node.js 18, 22 and 24, the Swift tests on Linux and macOS, and the SQL on MariaDB 10.6 to the latest and MySQL 8.0 to the latest.
 
 ## بالعربية
 

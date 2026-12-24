@@ -23,6 +23,18 @@ jobs:
       - name: index.js is what the source compiles to
         if: matrix.node == 24
         run: npm install --no-save --no-package-lock && npm run build && git diff --exit-code index.js index.d.ts
+  swift:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    name: swift on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: swift --version && swift test
+      - name: The tables and the expected results are what the JavaScript gives
+        run: node test/swift-cases.mjs && git diff --exit-code Sources Tests
   sql:
     runs-on: ubuntu-latest
     strategy:
