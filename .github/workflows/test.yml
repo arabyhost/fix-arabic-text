@@ -1,0 +1,62 @@
+name: test
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "41 5 1 * *"
+permissions:
+  contents: read
+jobs:
+  text:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 22, 24]
+    name: node ${{ matrix.node }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: index.js is what the source compiles to
+        if: matrix.node == 24
+        run: npm install --no-save --no-package-lock && npm run build && git diff --exit-code index.js index.d.ts
+  swift:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    name: swift on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: swift --version && swift test
+      - name: The tables and the expected results are what the JavaScript gives
+        run: node test/swift-cases.mjs && git diff --exit-code Sources Tests
+  sql:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["mariadb:10.6", "mariadb:10.11", "mariadb:11.4", "mariadb:11.8", "mariadb:latest", "mysql:8.0", "mysql:8.4", "mysql:latest"]
+    name: ${{ matrix.image }}
+    services:
+      db:
+        image: ${{ matrix.image }}
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1"
+          MYSQL_ALLOW_EMPTY_PASSWORD: "1"
+          MARIADB_DATABASE: test
+          MYSQL_DATABASE: test
+        ports: ["3306:3306"]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Wait for the server
+        run: |
+          for i in $(seq 60); do mysql -h127.0.0.1 -uroot -NBe "SELECT VERSION()" test 2>/dev/null && exit 0; sleep 2; done; exit 1
+      - name: Repair damaged rows and leave the others alone
+        run: |
+          node test/sql.js | mysql -h127.0.0.1 -uroot --default-character-set=utf8mb4 -NB test | tee rows.txt
+          ! grep -q WRONG rows.txt && test "$(grep -c rows$ rows.txt)" = 3
