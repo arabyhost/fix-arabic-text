@@ -19,5 +19,12 @@ for(const [g,w] of [["ÙØ§ØªÙˆØ±Ø©","فاتورة"],["Ø£Ø­Ù…Ø�
 { const x=("سارة,القاهرة,250\nplain,row,1\nCafé,Paris,2\n").repeat(4000); const t0=Date.now(); eq(fixFile(garble(x,"win1256")).text===x,true,"file 1256"); eq(fixFile(garble(x,"win1252")).text===x,true,"file 1252"); console.log("two files of",x.length,"characters:",Date.now()-t0,"ms"); }
 eq(decodeFile(new Uint8Array([0xC7,0xE1,0xD3,0xE1,0xC7,0xE3])).text,"السلام","1256 file"); eq(decodeFile(new TextEncoder().encode("السلام")).table,"utf-8","utf8 file");
 eq(fix("????").lost,1,"lost ????"); eq(fix("محم\uFFFDد").lost,1,"lost sign");
+// The other languages written in Arabic letters, and signs that are typed on purpose.
+for (const x of ["پژوهش‌های گفتمان چاپ شد", "گزارش سال ۱۴۰۲", "یہ ایک کتاب ہے", "بڑے لوگ", "هەولێر پایتەختی هەرێمی کوردستانە", "كڭ توركچه‌سی", "﴿آية﴾ ٪١٠", "قال ﷺ", "كتاب ﷲ ﷻ", "﷽"]) {
+  eq(fix(x).text, x, "left alone " + x);
+  for (const as of ["win1252", "win1256", "mac", "dos437"]) eq(fix(garble("نص " + x, as)).text, "نص " + x, as + " " + x);
+}
+eq(fix("ﻪﯿﻠﻋ ﷲ ﻰﻠﺻ").text, "صلى الله علیه", "a PDF line with one-sign words");
+eq(fix("۱۴۰۲ لﺎﺳ شراﺰﮔ").text, "گزارش سال ۱۴۰۲", "Persian numbers in a PDF line");
 console.log(n+" checks, "+bad+" wrong");
 process.exitCode = bad ? 1 : 0;

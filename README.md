@@ -16,7 +16,7 @@ Arabic text that shows as symbols, or backwards, turned into letters again. It w
 | `\u0633\u0644`, `&#1587;&#1604;`, `%D8%B3`, `=D8=B3`, `=?utf-8?B?…?=` | JSON, HTML, a link, the source of an email |
 | `ﻡﻼﺴﻟﺍ` | Ready-made letter shapes in left-to-right order, as copied from many PDF files |
 
-All of them mean السلام or a part of it. Text that was damaged two or three times over is repaired too, and good text beside the damage stays as it is.
+All of them mean السلام or a part of it. Text that was damaged two or three times over is repaired too, and good text beside the damage stays as it is. Persian, Urdu, Kurdish and Ottoman Turkish are repaired in the same way.
 
 ## Use it
 

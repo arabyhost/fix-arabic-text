@@ -165,8 +165,8 @@ function written(text: string): { text: string; kind: "entities" | "escapes" | "
 }
 
 // Letters stored as finished shapes, which is how many PDF files and old programs keep Arabic.
-const SHAPE = /[\uFB50-\uFDFF\uFE70-\uFEFC]/;
-const SHAPES = /[\uFB50-\uFDFF\uFE70-\uFEFC]/g;
+const SHAPE = /[\uFB50-\uFD3D\uFD50-\uFDC7\uFE70-\uFEFC]/;
+const SHAPES = /[\uFB50-\uFD3D\uFD50-\uFDC7\uFE70-\uFEFC]/g;
 /** Where a shape stands in its word, from the order of the block: alone, last, first or middle. */
 const FORMS: Record<string, "alone" | "last" | "first" | "middle"> = {};
 {
@@ -196,7 +196,7 @@ function backwards(text: string) {
 const MIRROR: Record<string, string> = { "(": ")", ")": "(", "[": "]", "]": "[", "«": "»", "»": "«", "<": ">", ">": "<" };
 /** A line written from left to right as it looks, put back in reading order. Numbers and Latin words keep theirs. */
 const turn = (line: string) => [...line].reverse().map((c) => MIRROR[c] ?? c).join("")
-  .replace(/[0-9A-Za-z\u0660-\u0669][0-9A-Za-z\u0660-\u0669.,:/%@_+-]*[0-9A-Za-z\u0660-\u0669]/g, (s) => [...s].reverse().join(""));
+  .replace(/[0-9A-Za-z\u0660-\u0669\u06F0-\u06F9][0-9A-Za-z\u0660-\u0669\u06F0-\u06F9.,:/%@_+-]*[0-9A-Za-z\u0660-\u0669\u06F0-\u06F9]/g, (s) => [...s].reverse().join(""));
 
 /** Plain letters in reverse: "ةبتكملا" for "المكتبة". No word begins with ة, and none of these ends with it. */
 function backwardsPlain(text: string) {
@@ -206,7 +206,8 @@ function backwardsPlain(text: string) {
   return words.some((w) => /^ة/.test(w)) && wrong > right * 2;
 }
 
-const letters = (s: string) => s.replace(SHAPES, (c) => c.normalize("NFKC"));
+/** Shapes to letters. A phrase kept as one sign (ﷺ, ﷻ, ﷽) is typed on purpose and stays; ﷲ among shapes is just a word of the line. */
+const letters = (s: string) => s.replace(SHAPES, (c) => c.normalize("NFKC")).replace(/\uFDF2/g, "الله");
 
 function step(text: string): { text: string; step: Step; guessed: number } | null {
   const plain = written(text);
