@@ -92,7 +92,7 @@ The lines that didn't come back held one symbol such as ✘, or a single Arabic 
 
 ISO-8859-6 is recognised as well, but one short word is not always enough to tell it from Windows-1256.
 
-Every push runs the text tests on Node.js 18, 22 and 24, the Swift tests on Linux and macOS, and the SQL on MariaDB 10.6 to the latest and MySQL 8.0 to the latest.
+Every push runs the text tests on Node.js 18, 22 and 24, the Swift tests on Linux, and the SQL on MariaDB 10.6 to the latest and MySQL 8.0 to the latest.
 
 ## بالعربية
 
