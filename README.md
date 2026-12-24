@@ -21,7 +21,7 @@ All of them mean السلام or a part of it. Text that was damaged two or thre
 ## Use it
 
 ```sh
-npm install github:arabyhost/fix-arabic-text
+npm install fix-arabic-text
 ```
 
 ```js
@@ -57,8 +57,8 @@ let csv = FixArabicText.decode(try Data(contentsOf: url))   // UTF-8, UTF-16 or 
 ### Command line
 
 ```sh
-npx github:arabyhost/fix-arabic-text --bom orders.csv > fixed.csv      # --bom: Excel opens it as UTF-8
-npx github:arabyhost/fix-arabic-text film.srt > film.utf8.srt
+npx fix-arabic-text --bom orders.csv > fixed.csv      # --bom: Excel opens it as UTF-8
+npx fix-arabic-text film.srt > film.utf8.srt
 ```
 
 ### Repair a database column
