@@ -57,7 +57,7 @@ let csv = FixArabicText.decode(try Data(contentsOf: url))   // UTF-8, UTF-16 or 
 ### Rust
 
 ```sh
-cargo add fix-arabic-text --git https://github.com/arabyhost/fix-arabic-text
+cargo add fix-arabic-text
 ```
 
 ```rust

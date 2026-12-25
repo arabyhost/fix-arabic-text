@@ -19,7 +19,7 @@ To see what it does with your own text first, paste it in the [Arabic text fixer
 ## Use it
 
 ```sh
-cargo add fix-arabic-text --git https://github.com/arabyhost/fix-arabic-text
+cargo add fix-arabic-text
 ```
 
 ```rust
@@ -41,7 +41,7 @@ assert_eq!(fix(&decode(&bytes)).text, "السلام");
 ## Command line
 
 ```sh
-cargo install --git https://github.com/arabyhost/fix-arabic-text fix-arabic-text
+cargo install fix-arabic-text
 fix-arabic-text film.srt > film.utf8.srt
 fix-arabic-text --bom orders.csv > fixed.csv      # --bom: Excel opens it as UTF-8
 ```
